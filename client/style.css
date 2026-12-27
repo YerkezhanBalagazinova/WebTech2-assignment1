@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #101014; color: white; font: 16px Arial, sans-serif; }
+header { background: #18181e; padding: 24px; text-align: center; }
+h1 { color: #ef4160; margin: 0; }
+main { width: 92%; max-width: 1100px; margin: 36px auto; }
+h2 { margin: 0 0 18px; font-size: 22px; }
+.panel, .movie-card {
+    background: #1c1c23;
+    border: 1px solid #303038;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+#movieForm, #movieList 
+{ display: grid; gap: 14px; }
+#movieForm
+ { grid-template-columns: 2fr 1.4fr 1fr 1.2fr 1fr; }
+label { color: #c2c2cb; font-size: 14px; min-width: 0; }
+input, select, button { font-size: 14px; padding: 12px; border-radius: 8px; }
+input, select {
+    width: 100%;
+    min-width: 0;
+    color: white;
+    background: #121217;
+    border: 1px solid #393941;
+}
+label input, select { margin-top: 8px; }
+:focus-visible { outline: 2px solid #ef4160; }
+button { border: 0; background: #c62848; color: white; cursor: pointer; white-space: nowrap; }
+button:hover { filter: brightness(1.2); }
+.actions, #searchForm { display: flex; gap: 10px; }
+#movieForm .actions { grid-column: 1 / -1; }
+#searchForm { margin-top: 24px; }
+#message { min-height: 20px; color: #ff8297; }
+#movieList { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.movie-card { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.movie-card h3 { margin: 0 0 12px; }
+.movie-card p { margin: 0 0 14px; color: #c2c2cb; }
+.movie-card .actions { margin-top: auto; }
+.status { align-self: flex-start; padding: 6px 10px; border-radius: 8px; margin-bottom: 14px; }
+.Watched { background: #173e32; color: #74e2ac; }
+.Watching { background: #40351e; color: #ffd372; }
+.Planned { background: #30294c; color: #c1a7ff; }
+.edit-button, #cancelBtn, #showAllButton { background: #3b3b49; }
+.delete-button { background: #49212b; color: #ff8297; }
+/* Use fewer columns on small screens. */
+@media (max-width: 900px) {
+    #movieForm, #movieList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+    #movieForm, #movieList { grid-template-columns: 1fr; }
+    #searchForm { flex-wrap: wrap; }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movie Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Movie Watchlist</h1></header>
+    <main>
+        <section class="panel">
+            <h2 id="formTitle">Add Movie</h2>
+            <form id="movieForm">
+                <label>Movie title<input id="movieTitle" required></label>
+                <label>Genre<input id="movieGenre"></label>
+                <label>Year<input id="movieYear" type="number" min="1888" required></label>
+                <label>Status
+                    <select id="movieStatus">
+                        <option>Planned</option>
+                        <option>Watching</option>
+                        <option>Watched</option>
+                    </select>
+                </label>
+                <label>Rating (0–10)<input id="movieRating" type="number" min="0" max="10"></label>
+                <div class="actions">
+                    <button id="submitBtn">Add Movie</button>
+                    <button id="cancelBtn" type="button" hidden>Cancel</button>
+                </div>
+            </form>
+        </section>
+        <form id="searchForm">
+            <input id="searchInput" placeholder="Search movies..." aria-label="Search movies">
+            <button id="searchButton">Search</button>
+            <button id="showAllButton" type="button">Show All</button>
+        </form>
+        <p id="message" role="status"></p>
+        <h2>My Movies</h2>
+        <div id="movieList"></div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
